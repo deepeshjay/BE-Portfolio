@@ -1,3 +1,5 @@
+require('dns').setServers(['8.8.8.8', '1.1.1.1']);
+
 // const http = require('http');
 // const PORT = 5000;
 
@@ -28,6 +30,10 @@ const MONGO_URI = process.env.MONGO_URI || "";
 console.log("PORT from env:", PORT, process.env.MONGO_URI);
 app.use("/auth", authRoutes);
 app.use("/user", userRoutes);
+
+app.get("/", (req, res) => {
+  res.send("Welcome to Deployment");
+});
 
 mongoose
   .connect(MONGO_URI) 
